@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm>=8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asciinema-edit"
+version = "1.0.0"
+description = "CLI tool and library for post-processing asciinema v2/v3 cast files"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+asciinema-edit = "asciinema_edit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"asciinema_edit.vendor" = ["*.js", "*.css", "VERSION"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
